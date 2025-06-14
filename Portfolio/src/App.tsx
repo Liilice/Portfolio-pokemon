@@ -8,6 +8,8 @@ import StackChoose from "./components/StackChoose";
 import Project from "./components/project/Project";
 import { useState } from "react";
 import Contact from "./components/Contact";
+import Feedback from "./components/Feedback";
+import Login from "./components/Login";
 // import {Element } from "react-scroll";
 
 function App() {
@@ -20,19 +22,21 @@ function App() {
 
   return (
     <div className="bg-[url(./assets/background.svg)] p-[3%] flex  flex-col justify-center">
+      <Login/>
       <Pokeball />
       {/* <Element name="about"> */}
-        <AboutMe />
+      <AboutMe />
       {/* </Element> */}
       {/* <Element name="stack"> */}
-        <StackChoose onChoose={chooseStack} />
+      <StackChoose onChoose={chooseStack} />
       {/* </Element> */}
       {/* <Element name="project"> */}
-        <Project data={stack} />
+      <Project data={stack} />
       {/* </Element> */}
       {/* <Element name="contact"> */}
-        <Contact />
+      <Contact />
       {/* </Element> */}
+      <Feedback />
     </div>
   );
 }
