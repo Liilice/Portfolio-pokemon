@@ -2,6 +2,7 @@ import { useState } from "react";
 import Modal from "react-modal";
 import { X } from "lucide-react";
 import { ToastContainer, toast } from "react-toastify";
+import { useNavigate } from "react-router-dom";
 
 const customStyles = {
   overlay: {
@@ -24,15 +25,43 @@ const Login = () => {
   const [openModal, setOpenModal] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const navigate = useNavigate();
 
   const closeModal = () => {
     setOpenModal(false);
   };
 
-  const submit = (e: any) => {
+  const submit = async (e: any) => {
     e.preventDefault();
     if (!email || !password) {
-      toast.error("Email ou mot de passe incorrect !!! ");
+      toast.error("Veuillez remplir tout les champs !!! ");
+    }
+
+    const formData = { email: email, password };
+    try {
+      const response = await fetch(
+        `${import.meta.env.VITE_API_URL}auth/login`,
+        {
+          method: "POST",
+          headers: {
+            Accept: "application/json",
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(formData),
+        }
+      );
+
+      if (response.ok) {
+        const data = await response.json();
+        if (data.accessToken) {
+          localStorage.setItem("token", data.accessToken);
+          navigate("/dashboard");
+        }
+      }
+    } catch {
+      toast.error(
+        "Oups ! Une erreur s'est produite. Veuillez réessayer plus tard."
+      );
     }
   };
 
