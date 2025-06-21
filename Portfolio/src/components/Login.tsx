@@ -1,7 +1,7 @@
 import { useState } from "react";
 import Modal from "react-modal";
 import { X } from "lucide-react";
-import { ToastContainer, toast } from "react-toastify";
+import { toast } from "react-toastify";
 import { useNavigate } from "react-router-dom";
 
 const customStyles = {
