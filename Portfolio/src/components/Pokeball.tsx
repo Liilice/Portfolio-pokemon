@@ -1,6 +1,6 @@
 import contact from "./assets/contact.svg";
-import skill from "./assets/skill.svg";
-import entraineurPokemon from "./assets/entraineur-pokemon.svg";
+import skill from "./assets/nav/skills.svg";
+import entraineurPokemon from "./assets/nav/entraineur-pokemon.svg";
 import { Link } from "react-scroll";
 
 const Pokeball = () => {
