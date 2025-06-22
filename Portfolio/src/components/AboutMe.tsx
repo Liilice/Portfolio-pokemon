@@ -10,6 +10,7 @@ const AboutMe = () => {
 
   const displayText = (text: string) => {
     const textChoice: TextChoiceProps = {
+      accueil: "Accueil",
       person: "A propos de moi",
       diplome: "Formation",
       competences: "Compétence",

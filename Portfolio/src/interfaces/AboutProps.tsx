@@ -1,4 +1,5 @@
 export interface TextChoiceProps {
+  accueil: string;
   person: string;
   diplome: string;
   competences: string;
