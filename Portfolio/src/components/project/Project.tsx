@@ -1,4 +1,4 @@
-import picture from "../../assets/projects/smartMeal.png";
+import picture from "../../assets/projects/smartMeal.webp";
 import { useEffect, useState } from "react";
 import ProjectList from "../../datas/ProjectList";
 import { ProjectDescription } from "../../interfaces/AboutProps";
