@@ -18,7 +18,7 @@ const NavBar = ({ displayText }: any) => {
   ];
 
   const getClass = (tab: string, width = "w-[15%]") =>
-    `mx-3 hover:cursor-pointer h-18 object-contain ${width} ${
+    `lg:mx-3 hover:cursor-pointer h-18 object-contain ${width} ${
       activeTab === tab ? "bg-black/35 rounded-t-2xl" : ""
     }`;
 
