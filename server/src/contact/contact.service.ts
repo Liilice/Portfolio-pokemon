@@ -5,7 +5,6 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Contact } from './entities/contact.entity';
 import { Repository } from 'typeorm';
 import { EmailService } from 'src/email/email.service';
-import { sendEmailDto } from 'src/email/dto/email.dto';
 
 @Injectable()
 export class ContactService {
@@ -27,7 +26,7 @@ export class ContactService {
     return await this.contactRepository.findBy({ email });
   }
 
-  async create(createContactDto: sendEmailDto) {
+  async create(createContactDto: CreateContactDto) {
     await this.emailService.sendEmail(createContactDto);
     const contact = this.contactRepository.create(createContactDto);
     return await this.contactRepository.save(contact);
