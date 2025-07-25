@@ -11,8 +11,11 @@ import {
   Star,
 } from "lucide-react";
 import { EmailProps } from "../../interfaces/EmailProps";
+import { useMail } from "../../context/MailContext";
+import type { Mail } from "../../context/MailContext";
 
 const Dashboard = () => {
+  const { state, dispatch } = useMail();
   const [emails, setEmails] = useState([]);
   const [searchText, setSearchText] = useState("");
 
@@ -39,6 +42,10 @@ const Dashboard = () => {
 
     fetchData();
   }, []);
+
+  const toogleCheck = (mail: Mail) => {
+    dispatch({ type: "ADD_MAIL_PENDING", payload: mail });
+  };
   return (
     <main className="flex min-h-screen">
       <aside className="w-[15%] bg-[#2B2364] flex flex-col justify-around items-center text-white">
@@ -103,9 +110,12 @@ const Dashboard = () => {
         <table className="mt-4 w-[95%]">
           <tbody>
             {emails.length > 0 &&
-              emails.map((email: EmailProps) => (
+              emails.map((email: Mail) => (
                 <tr key={email.id}>
-                  <th className="w-[2%] cursor-pointer">
+                  <th
+                    className="w-[2%] cursor-pointer"
+                    onClick={() => toogleCheck(email)}
+                  >
                     <Square size={28} color="#999494" strokeWidth={2.25} />
                     {/* <SquareCheck size={28} color="#696969" strokeWidth={2.25} /> */}
                   </th>
