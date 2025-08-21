@@ -1,21 +1,30 @@
-import { useEffect, useState } from "react";
-import Profil from "../../assets/givrali.png";
 import {
-  House,
   OctagonAlert,
-  LogOut,
-  Search,
-  X,
   Square,
   SquareCheck,
-  Star,
   SquareMinus,
   Trash2,
   ArchiveRestore,
+  CornerUpLeft,
+  X,
 } from "lucide-react";
 // import { EmailProps } from "../../interfaces/EmailProps";
 import { useMail } from "../../context/MailContext";
 import type { Mail } from "../../context/MailContext";
+import Modal from "react-modal";
+import { useState } from "react";
+
+const customStyles = {
+  content: {
+    top: "50%",
+    left: "50%",
+    right: "auto",
+    bottom: "auto",
+    marginRight: "-50%",
+    transform: "translate(-50%, -50%)",
+    width: "75%",
+  },
+};
 
 interface MailContentProps {
   emails: Mail[];
@@ -29,6 +38,8 @@ const MailContent: React.FC<MailContentProps> = ({
   emailAction,
 }) => {
   const { state, dispatch } = useMail();
+  const [modalIsOpen, setIsOpen] = useState(false);
+  const [selectedEmail, setSelectedEmail] = useState<Mail>();
 
   const fieldMap = {
     read: "read",
@@ -36,6 +47,10 @@ const MailContent: React.FC<MailContentProps> = ({
     archived: "archived",
     deleted: "deleted",
     spam: "spam",
+  };
+
+  const closeModal = () => {
+    setIsOpen(false);
   };
 
   return (
@@ -90,7 +105,13 @@ const MailContent: React.FC<MailContentProps> = ({
                 (mailInPending) => mailInPending.id === email.id
               );
               return (
-                <tr key={email.id}>
+                <tr
+                  key={email.id}
+                  onClick={() => {
+                    setSelectedEmail(email);
+                    setIsOpen(!modalIsOpen);
+                  }}
+                >
                   <th className="w-[2%] cursor-pointer">
                     {isInPending.length > 0 ? (
                       <SquareCheck
@@ -123,6 +144,21 @@ const MailContent: React.FC<MailContentProps> = ({
             })}
         </tbody>
       </table>
+      <Modal
+        isOpen={modalIsOpen}
+        onRequestClose={closeModal}
+        style={customStyles}
+      >
+        <X className="absolute top-4 right-4 cursor-pointer" onClick={() => closeModal()} />
+        <h1>{selectedEmail?.subject}</h1>
+        <div className="mt-3 relative flex flex-row">
+          <p>
+            {selectedEmail?.email} &#60;{selectedEmail?.email}&#62;
+          </p>
+          <a href={`mailto:${selectedEmail?.email}`}><CornerUpLeft className="absolute top-0 right-0 cursor-pointer"/></a>
+        </div>
+        <p className="mt-3">{selectedEmail?.html}</p>
+      </Modal>
     </div>
   );
 };
