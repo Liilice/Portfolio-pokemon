@@ -1,6 +1,6 @@
 import { ApiProperty, PartialType } from '@nestjs/swagger';
 import { CreateContactDto } from './create-contact.dto';
-import { IsOptional, IsString } from 'class-validator';
+import { IsBoolean, IsOptional, IsString } from 'class-validator';
 
 export class UpdateContactDto extends PartialType(CreateContactDto) {
   @ApiProperty({
@@ -9,7 +9,7 @@ export class UpdateContactDto extends PartialType(CreateContactDto) {
   })
   @IsString()
   @IsOptional()
-  readonly email: string;
+  email: string;
 
   @ApiProperty({
     description: 'subject email',
@@ -17,7 +17,7 @@ export class UpdateContactDto extends PartialType(CreateContactDto) {
   })
   @IsString()
   @IsOptional()
-  readonly object: string;
+  object: string;
 
   @ApiProperty({
     description: 'Message',
@@ -25,5 +25,45 @@ export class UpdateContactDto extends PartialType(CreateContactDto) {
   })
   @IsString()
   @IsOptional()
-  readonly message: string;
+  message: string;
+
+  @ApiProperty({
+    description: 'Is Read ? ',
+    example: 'false',
+  })
+  @IsBoolean()
+  @IsOptional()
+  read: boolean;
+
+  @ApiProperty({
+    description: 'Is Saved ? ',
+    example: 'false',
+  })
+  @IsBoolean()
+  @IsOptional()
+  saved: boolean;
+
+  @ApiProperty({
+    description: 'Is Archived ? ',
+    example: 'false',
+  })
+  @IsBoolean()
+  @IsOptional()
+  archived: boolean;
+
+  @ApiProperty({
+    description: 'Is Deleted ? ',
+    example: 'false',
+  })
+  @IsBoolean()
+  @IsOptional()
+  deleted: boolean;
+
+  @ApiProperty({
+    description: 'Is Spam ? ',
+    example: 'false',
+  })
+  @IsBoolean()
+  @IsOptional()
+  spam: boolean;
 }

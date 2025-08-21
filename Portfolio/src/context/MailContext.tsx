@@ -8,8 +8,11 @@ export type Mail = {
   read: boolean;
   saved: boolean;
   archived: boolean;
+  deleted: boolean;
+  spam: boolean;
   createdAt: string;
   updatedAt: string;
+  pending?: boolean;
 };
 
 type State = {
@@ -19,6 +22,7 @@ type State = {
 type Action =
   | { type: "ADD_MAIL_PENDING"; payload: Mail }
   | { type: "REMOVE_MAIL_PENDING"; payload: Mail }
+  | { type: "ADD_ALL"; payload: Mail[] }
   | { type: "RESET" };
 
 const initialMails: State = {
@@ -28,14 +32,18 @@ const initialMails: State = {
 const reducer = (state: State, action: Action) => {
   switch (action.type) {
     case "ADD_MAIL_PENDING":
-      console.log("ADD_MAIL_PENDING", action.payload);
-      return state;
+      let arrayTmp: Mail[] = [...state.mails];
+      arrayTmp.push(action.payload);
+      return { ...state, mails: arrayTmp };
     case "REMOVE_MAIL_PENDING":
-      console.log("REMOVE_MAIL_PENDING", action.payload);
-      return state;
+      const updatedMails = state.mails.filter(
+        (mail: Mail) => mail.id !== action.payload.id
+      );
+      return { ...state, mails: updatedMails };
+    case "ADD_ALL":
+      return { ...state, mails: action.payload };
     case "RESET":
-      console.log("RESET", state);
-      return state;
+      return { ...state, mails: [] };
     default:
       return state;
   }

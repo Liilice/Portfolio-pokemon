@@ -29,6 +29,13 @@ export class Contact {
   @Column({ default: false })
   archived: boolean;
 
+  @Column({ default: false })
+  deleted: boolean;
+
+  @Column({ default: false })
+  spam: boolean;
+
+
   @CreateDateColumn({
     type: 'timestamp',
     default: () => 'CURRENT_TIMESTAMP(6)',
