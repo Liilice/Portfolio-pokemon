@@ -60,6 +60,9 @@ EMAIL_USER=your-email@gmail.com
 EMAIL_PASS=your-email-password
 
 PORT=3333
+JWT_SECRET='*******'
+SWAGGER_USER='*******'
+SWAGGER_PASSWORD='*******'
 ```
 
 ## Démarrage du Projet
@@ -104,7 +107,7 @@ npm run build
 npm run build
 ```
 
-2. Héberger le contenu du dossier `dist` sur Vercel, Netlify ou GitHub Pages.
+2. Héberger le contenu du dossier `dist` sur Vercel, Netlify, OVH ou GitHub Pages.
 
 ## Structure du Projet
 
@@ -128,5 +131,3 @@ npm run build
 2. Créer une branche `nouvelle-feature`
 3. Commit et push vos modifications
 4. Ouvrir une Pull Request
-
-<!-- http://localhost:3000/api : lancer l'api -->

@@ -5,7 +5,6 @@ import Project from "./components/project/Project";
 import { useState } from "react";
 import Contact from "./components/Contact";
 import Feedback from "./components/Feedback";
-import Login from "./components/dashboard/Login";
 
 function LandingPage() {
   // console.log(import.meta.env.VITE_APP_API_KEY);

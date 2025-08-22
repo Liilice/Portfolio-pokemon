@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { toast } from "react-toastify";
-import { useNavigate } from "react-router-dom";
 
 interface LoginProps {
   setRefresh: (action: boolean) => void;
@@ -9,7 +8,6 @@ interface LoginProps {
 const Login: React.FC<LoginProps> = ({ setRefresh }) => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const navigate = useNavigate();
 
   const submit = async (e: any) => {
     e.preventDefault();
