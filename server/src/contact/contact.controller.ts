@@ -1,9 +1,19 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Patch,
+  Param,
+  Delete,
+  Req,
+  Put,
+} from '@nestjs/common';
 import { ContactService } from './contact.service';
 import { CreateContactDto } from './dto/create-contact.dto';
 import { UpdateContactDto } from './dto/update-contact.dto';
 import { ApiTags } from '@nestjs/swagger';
-import { sendEmailDto } from 'src/email/dto/email.dto';
+import { UpdateManyContact } from 'src/interface/contact.interfacce';
 
 @ApiTags('Contact')
 @Controller('contact')
@@ -11,7 +21,7 @@ export class ContactController {
   constructor(private readonly contactService: ContactService) {}
 
   @Post()
-  create(@Body() createContactDto: sendEmailDto) {
+  create(@Body() createContactDto: CreateContactDto) {
     return this.contactService.create(createContactDto);
   }
 
@@ -28,6 +38,14 @@ export class ContactController {
   @Patch(':id')
   update(@Param('id') id: string, @Body() updateContactDto: UpdateContactDto) {
     return this.contactService.update(+id, updateContactDto);
+  }
+
+  @Put('updateManyContact')
+  updateManyContact(
+    @Body() body: { data: UpdateManyContact[]; action: string },
+  ) {
+    const { data, action } = body;
+    return this.contactService.updateManyContact(data, action);
   }
 
   @Delete(':id')

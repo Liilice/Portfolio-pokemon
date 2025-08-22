@@ -5,7 +5,7 @@ import Project from "./components/project/Project";
 import { useState } from "react";
 import Contact from "./components/Contact";
 import Feedback from "./components/Feedback";
-import Login from "./components/Login";
+import Login from "./components/dashboard/Login";
 
 function LandingPage() {
   // console.log(import.meta.env.VITE_APP_API_KEY);
@@ -17,7 +17,6 @@ function LandingPage() {
 
   return (
     <div className="bg-[url(./assets/background.svg)] p-[3%] flex  flex-col justify-center">
-      <Login />
       <Pokeball />
       <AboutMe />
       <StackChoose onChoose={chooseStack} />

@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import * as nodemailer from 'nodemailer';
 import { ConfigService } from '@nestjs/config';
-import { sendEmailDto } from './dto/email.dto';
+import { CreateContactDto } from 'src/contact/dto/create-contact.dto';
 
 @Injectable()
 export class EmailService {
@@ -21,7 +21,7 @@ export class EmailService {
     return transporter;
   }
 
-  async sendEmail(dto: sendEmailDto) {
+  async sendEmail(dto: CreateContactDto) {
     const { email, subject, html } = dto;
 
     const transport = this.emailTransport();
