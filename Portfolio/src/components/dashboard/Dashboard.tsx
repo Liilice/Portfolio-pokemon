@@ -1,17 +1,5 @@
 import { useEffect, useState } from "react";
-import {
-  House,
-  OctagonAlert,
-  LogOut,
-  Search,
-  X,
-  Square,
-  SquareCheck,
-  Star,
-  SquareMinus,
-  Trash2,
-  ArchiveRestore,
-} from "lucide-react";
+import { House, OctagonAlert, Star, Trash2 } from "lucide-react";
 // import { EmailProps } from "../../interfaces/EmailProps";
 import { useMail } from "../../context/MailContext";
 import type { Mail } from "../../context/MailContext";
@@ -24,13 +12,13 @@ const typeOfTab = {
   Corbeille: "corbeille",
 };
 
-const fieldMap = {
-  read: "read",
-  saved: "saved",
-  archived: "archived",
-  deleted: "deleted",
-  spam: "spam",
-};
+// const fieldMap = {
+//   read: "read",
+//   saved: "saved",
+//   archived: "archived",
+//   deleted: "deleted",
+//   spam: "spam",
+// };
 
 const Dashboard = () => {
   const { state, dispatch } = useMail();
@@ -119,7 +107,8 @@ const Dashboard = () => {
 
       if (data) {
         const newData = data.filter(
-          (mail: Mail) => mail.deleted != true && mail.spam != true && mail.archived != true
+          (mail: Mail) =>
+            mail.deleted != true && mail.spam != true && mail.archived != true
         );
         setEmails(newData);
       }

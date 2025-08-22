@@ -15,6 +15,10 @@ import Modal from "react-modal";
 import { useState } from "react";
 
 const customStyles = {
+  overlay: {
+    backgroundColor: "rgba(0, 0, 0, 0.6)",
+    zIndex: 1000,
+  },
   content: {
     top: "50%",
     left: "50%",
@@ -23,6 +27,8 @@ const customStyles = {
     marginRight: "-50%",
     transform: "translate(-50%, -50%)",
     width: "75%",
+    padding: "1.5rem",
+    borderRadius: "8px",
   },
 };
 
