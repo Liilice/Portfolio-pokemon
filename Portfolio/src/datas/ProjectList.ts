@@ -3,6 +3,7 @@ import omniscience from "../assets/projects/omniscience.webp";
 import myEvents from "../assets/projects/myEvents.webp";
 import intranet from "../assets/projects/intranet.webp";
 import irc from "../assets/projects/irc.webp";
+import healthFlow from "../assets/projects/healthFlow.webp";
 
 const ProjectList = [
   {
@@ -16,7 +17,7 @@ const ProjectList = [
           - Comparer ce total avec le métabolisme de base pour déterminer si on excède le nombre de calories conseillés.
       `,
     language: ["React Native", "Supabase"],
-    screen: "",
+    screen: healthFlow,
     lienGithub: "https://github.com/Liilice/HealthFlow",
   },
   {
@@ -26,31 +27,6 @@ const ProjectList = [
       "SmartMeal est une application mobile qui vous propose des idées de repas, génère automatiquement la liste des ingrédients nécessaires, vous permet de l’envoyer à vos contacts par SMS, et vous aide à trouver un supermarché à proximité pour faire vos courses.",
     language: ["React Native"],
     screen: smartMeal,
-    lienGithub: "https://github.com/Liilice/Tweet-Academie",
-  },
-  {
-    key: 2,
-    name: "Micro-services",
-    description: `
-      Ce projet a pour objectif :
-      - Découvrir les microservices
-      - Comprendre les différences entre SQL et NoSQL
-      - Faire communiquer différentes API
-      Trois microservices sont mis en place :
-      - Service Auth & Chat (PHP / SQL) : gestion de l’inscription, connexion, sessions (token) et messages du chat stockés en base SQL.
-      - Service Discussions (Node.js / NoSQL) : gestion des discussions stockées en base NoSQL (MongoDB).
-      - API Gateway (PHP) : point d’entrée unique qui agrège les deux premiers services et gère les relations (liaison discussionId dans les messages SQL et userId dans les discussions NoSQL).
-      `,
-    language: [
-      "PHP",
-      "SLIM",
-      "MYSQL",
-      "JWT (JSON Web Token)",
-      "EXPRESSJS",
-      "MongoDB",
-      "React",
-    ],
-    screen: "",
     lienGithub: "https://github.com/Liilice/Tweet-Academie",
   },
   {

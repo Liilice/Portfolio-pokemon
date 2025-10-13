@@ -6,6 +6,7 @@ import location from "./assets/location.svg";
 import github from "./assets/github.svg";
 import linkedin from "./assets/linkedin.svg";
 import { ToastContainer, toast } from "react-toastify";
+import Button from "./reusable/button";
 
 const Contact = () => {
   const [object, setObject] = useState<string | undefined>();
@@ -173,7 +174,9 @@ const Contact = () => {
             onChange={(e) => setMessage(e.target.value)}
             required
           ></textarea>
-          <button>Envoyer</button>
+          <button className="bg-[#FCD583] px-10 py-4 rounded-2xl shadow-xl hover:cursor-pointer hover:scale-[1.01] mb-[3%] w-min self-center">
+            Envoyer
+          </button>
         </form>
         {error && (
           <p className="text-[#8DFF93] !text-base">
