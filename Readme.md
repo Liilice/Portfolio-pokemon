@@ -14,7 +14,7 @@ Avant de commencer, assurez-vous d'avoir installé :
 Clonez le projet :
 
 ```bash
-git clone https://github.com/EpitechWebAcademiePromo2025/W-PRO-260-PAR-3-1-portfoliotitre-alice.zheng.git
+git clone https://github.com/EpitechWebAcademiePromo2025/W-PRO-390-PAR-4-1-portfoliotitre-alice.zheng.git
 ```
 
 ### Installation du Frontend (React + Vite)
@@ -122,7 +122,6 @@ npm run build
 
 - **Frontend** : React, Vite
 - **Backend** : NestJS, PostgreSQL
-- **Email** : Nodemailer
 - **Hébergement** : Vercel
 
 ## Contribution
