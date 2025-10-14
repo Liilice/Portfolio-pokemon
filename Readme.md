@@ -87,18 +87,6 @@ npm run dev
 
 Le frontend sera accessible via `http://localhost:5173` (par défaut avec Vite).
 
-## Déploiement
-
-<!-- ### Backend
-
-1. Construire le projet NestJS :
-
-```bash
-npm run build
-```
-
-2. Déployer sur un serveur (Heroku, Vercel, etc.). -->
-
 ### Frontend
 
 1. Construire le projet React :
