@@ -27,7 +27,7 @@ const ProjectList = [
       "SmartMeal est une application mobile qui vous propose des idées de repas, génère automatiquement la liste des ingrédients nécessaires, vous permet de l’envoyer à vos contacts par SMS, et vous aide à trouver un supermarché à proximité pour faire vos courses.",
     language: ["React Native"],
     screen: smartMeal,
-    lienGithub: "https://github.com/Liilice/Tweet-Academie",
+    lienGithub: "https://github.com/Liilice/smart-meal",
   },
   {
     key: 3,
@@ -40,16 +40,16 @@ const ProjectList = [
       `,
     language: ["Python", "Neo4j", "React Native", "NestJS", "AI", "GraphQL"],
     screen: omniscience,
-    lienGithub: "https://github.com/Liilice/Tweet-Academie",
+    lienGithub: "https://github.com/Liilice/Omniscience",
   },
   {
     key: 4,
     name: "My events",
     description:
-      "Ce projet consiste à créer un site web interactif qui permet aux utilisateurs de tester et d'améliorer leur culture générale à travers des quiz variés. L'objectif principal est de développer une plateforme engageante et personnalisée, tout en respectant des contraintes techniques spécifiques. Le site sera développé en utilisant principalement le framework Symfony (version 3 ou supérieure) et interagira avec une base de données MySQL.",
+      "My Event est une application web permettant de découvrir des événements culturels autour de soi, d’organiser des sorties et de les partager avec d’autres utilisateurs. Concerts, expositions, conférences… trouvez facilement quoi faire près de chez vous !",
     language: ["Angular", "NestJS"],
     screen: myEvents,
-    lienGithub: "https://github.com/Liilice/Tweet-Academie",
+    lienGithub: "https://github.com/Liilice/My-event",
   },
   {
     key: 5,
@@ -60,7 +60,7 @@ const ProjectList = [
     `,
     language: ["React", "SOKET.IO", "EXPRESSJS"],
     screen: irc,
-    lienGithub: "https://github.com/Liilice/Tweet-Academie",
+    lienGithub: "https://github.com/Liilice/My-irc",
   },
   {
     key: 6,
@@ -70,7 +70,7 @@ const ProjectList = [
     `,
     language: ["Django"],
     screen: intranet,
-    lienGithub: "https://github.com/Liilice/Tweet-Academie",
+    lienGithub: "https://github.com/Liilice/Intranet",
   },
 ];
 

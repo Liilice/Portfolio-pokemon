@@ -6,7 +6,6 @@ import location from "./assets/location.svg";
 import github from "./assets/github.svg";
 import linkedin from "./assets/linkedin.svg";
 import { ToastContainer, toast } from "react-toastify";
-import Button from "./reusable/button";
 
 const Contact = () => {
   const [object, setObject] = useState<string | undefined>();
