@@ -1,6 +1,6 @@
 import contact from "./assets/contact.svg";
 import skill from "./assets/nav/skills.svg";
-import entraineurPokemon from "./assets/nav/entraineur-pokemon.svg";
+import entraineurPokemon from "./assets/nav/entraineur-pokemon.png";
 
 const Pokeball = () => {
   return (

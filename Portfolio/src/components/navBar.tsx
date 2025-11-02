@@ -2,9 +2,8 @@ import experience from "./assets/nav/experience.svg";
 import skill from "./assets/nav/skills.svg";
 import diplome from "./assets/nav/diplome.svg";
 import carteDresseur from "./assets/nav/carte-dresseur.svg";
-import entraineurPokemon from "./assets/nav/entraineur-pokemon.svg";
-import arrowPokemonDroite from "./assets/nav/arrow-pokemon-droite.svg";
-import arrowPokemonGauche from "./assets/nav/arrow-pokemon-gauche.svg";
+import entraineurPokemon from "./assets/nav/entraineur-pokemon.png";
+import arrow from './assets/nav/arrow.png';
 import { useState } from "react";
 
 const NavBar = ({ displayText }: any) => {
@@ -41,9 +40,9 @@ const NavBar = ({ displayText }: any) => {
   return (
     <div className="flex items-center justify-around mt-5 rounded-3xl border-[3px] border-b-8 border-black border-solid shadow-[0_4px_12px_rgba(0,0,0,0.3)]">
       <img
-        src={arrowPokemonGauche}
+        src={arrow}
         alt="icone flèche pokemon"
-        className="px-1.5 hover:cursor-pointer max-w-[10%]"
+        className="px-1.5 hover:cursor-pointer max-w-[13%]  md:max-w-[8%] rotate-[270deg]"
         onClick={() => goToPrevious()}
       />
       <img
@@ -92,9 +91,9 @@ const NavBar = ({ displayText }: any) => {
         }}
       />
       <img
-        src={arrowPokemonDroite}
+        src={arrow}
         alt="flèche pokemon"
-        className="px-1.5 hover:cursor-pointer max-w-[10%]"
+        className="px-1.5 hover:cursor-pointer max-w-[13%]  md:max-w-[8%] rotate-[90deg]"
         onClick={() => goToNext()}
       />
     </div>
