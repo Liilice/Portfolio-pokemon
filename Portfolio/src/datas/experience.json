@@ -25,6 +25,13 @@
             "Amélioration du temps de chargement des pages et des interactions",
             "Réduction du poids des assets et optimisation du code"
           ]
+        },
+        {
+          "title": "Refonte de l'application mobile",
+          "tasks": [
+            "Refonte du design de l’application pour qu’il corresponde à la nouvelle maquette validée",
+            "Ajout d’un système de suivi personnel, incluant : un suivi du cycle menstruel, un suivi de l’humeur quotidienne et un suivi de l’hydratation"
+          ]
         }
       ],
       "acquiredSkills": [
